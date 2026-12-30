@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2c211d">
+<title>BRAIDÉ — Find your braider</title>
+<style>
+:root{--ink:#2c211d;--muted:#79675a;--cream:#f6f0e8;--sand:#e8dcce;--gold:#b58b61;--white:#fff;--line:#e8ded2;--green:#2f7756}
+*{box-sizing:border-box}body{margin:0;background:var(--cream);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,sans-serif}
+header{background:var(--ink);color:#f5e8d6;padding:20px max(20px,calc((100% - 1080px)/2));display:flex;align-items:center;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.logo{font-family:Georgia,serif;font-size:30px;letter-spacing:2px}.tag{font-size:10px;letter-spacing:2px;color:#d9c7b4;margin-top:3px}
+nav{display:flex;gap:8px}button,.btn{border:0;border-radius:12px;padding:11px 15px;font-weight:650;cursor:pointer;font-size:14px}
+nav button{background:transparent;color:#f5e8d6;border:1px solid #705d50}nav button.active{background:#f5e8d6;color:var(--ink)}
+main{max-width:1080px;margin:auto;padding:28px 20px 50px}.hero{display:grid;grid-template-columns:1.2fr .8fr;gap:24px;align-items:center;margin:12px 0 28px}
+h1{font:500 clamp(34px,5vw,54px)/1.06 Georgia,serif;margin:0 0 12px}.lead{color:var(--muted);font-size:16px;line-height:1.6;max-width:540px}
+.hero-art{min-height:220px;border-radius:24px;background:linear-gradient(135deg,#d7bda5,#9b7158);display:flex;align-items:end;justify-content:center;overflow:hidden;padding:24px;color:#fff;font:italic 26px Georgia}
+.panel{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin:16px 0;box-shadow:0 8px 24px #49372b0a}
+.search{display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px}
+input,select{width:100%;padding:13px;border:1px solid var(--line);border-radius:11px;background:#fff;color:var(--ink);font:inherit;min-width:0}
+.primary{background:var(--ink);color:#fff}.secondary{background:#eee3d8;color:var(--ink)}.muted{color:var(--muted)}
+h2{font:500 27px Georgia,serif;margin:28px 0 14px}.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;cursor:pointer;transition:.15s}.card:hover{transform:translateY(-3px);box-shadow:0 12px 28px #49372b12}
+.photo{height:155px;background:linear-gradient(135deg,#d6bba5,#8e6752);display:flex;align-items:center;justify-content:center;color:#fff;font:italic 25px Georgia}
+.cardbody{padding:16px}.cardbody h3{margin:0 0 5px;font-size:17px}.meta{font-size:13px;color:var(--muted);line-height:1.55}.price{font-weight:750;margin-top:12px}.pill{display:inline-block;border-radius:20px;background:#edf5ef;color:var(--green);font-size:11px;padding:5px 9px;margin-top:9px}
+.hidden{display:none!important}.profile-top{display:flex;gap:18px;align-items:center}.avatar{width:76px;height:76px;border-radius:18px;background:#e8dcce;display:grid;place-items:center;font:24px Georgia;color:#73533d;flex-shrink:0}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.full{grid-column:1/-1}.notice{background:#f3e9df;border-radius:12px;padding:14px;color:#655144;font-size:13px;line-height:1.5}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.stat{background:#f8f4ef;padding:15px;border-radius:13px}.stat b{display:block;font-size:25px;margin-top:5px}
+footer{text-align:center;color:#8b796c;font-size:12px;padding:22px}
+@media(max-width:720px){.hero{grid-template-columns:1fr}.hero-art{min-height:145px}.search{grid-template-columns:1fr 1fr}.search input:first-child{grid-column:1/-1}.cards{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){main{padding:20px 14px 38px}.cards{grid-template-columns:1fr}.formgrid{grid-template-columns:1fr}.full{grid-column:auto}.stats{grid-template-columns:1fr 1fr}.hero-art{display:none}header{padding:16px}.logo{font-size:26px}}
+</style>
+</head>
+<body>
+<header>
+ <div><div class="logo">BRAIDÉ</div><div class="tag">YOUR BEAUTY. YOUR BRAIDER.</div></div>
+ <nav><button id="customerTab" class="active" onclick="setMode('customer')">Find a braider</button><button id="braiderTab" onclick="setMode('braider')">Braider portal</button></nav>
+</header>
+<main>
+<section id="customerView">
+ <div class="hero"><div><h1>Find your perfect braider.</h1><p class="lead">Discover talented braiders, compare real work and prices, and request an appointment — all in one place.</p><button class="primary" onclick="document.getElementById('results').scrollIntoView({behavior:'smooth'})">Explore braiders&nbsp; ↓</button></div><div class="hero-art">Your style. Your choice.</div></div>
+ <div class="panel">
+  <div class="search"><input id="searchText" placeholder="Hairstyle, braider or area"><select id="area"><option value="">All areas</option><option>Soweto</option><option>Randburg</option><option>Midrand</option><option>Johannesburg CBD</option></select><select id="style"><option value="">All styles</option><option>Knotless</option><option>Boho</option><option>Cornrows</option><option>Goddess</option></select><button class="primary" onclick="renderCards()">Search</button></div>
+  <p class="muted" style="font-size:12px;margin:12px 2px 0">Demo listings and sample prices. Real profiles will be added before launch.</p>
+ </div>
+ <h2 id="results">Braiders to explore</h2><div id="cards" class="cards"></div>
+ <section id="profile" class="panel hidden"></section>
+ <section id="booking" class="panel hidden">
+  <h2 style="margin-top:0">Request an appointment</h2>
+  <p class="muted" id="bookingFor"></p>
+  <form id="bookingForm" class="formgrid">
+   <input required placeholder="Your name"><input required type="tel" placeholder="Mobile number">
+   <select required><option value="">Choose hairstyle</option><option>Knotless braids</option><option>Boho braids</option><option>Cornrows</option><option>Goddess braids</option></select>
+   <input required type="date">
+   <select><option>Hair supplied by me</option><option>Hair supplied by braider</option><option>Please advise me</option></select>
+   <input placeholder="Preferred time (e.g. 10:00)">
+   <textarea class="full" rows="3" placeholder="Extra details (optional)" style="padding:13px;border:1px solid var(--line);border-radius:11px;font:inherit"></textarea>
+   <button class="primary full" type="submit">Send demo booking request</button>
+  </form>
+  <div id="bookingResult" class="notice hidden" style="margin-top:14px"></div>
+  <p class="muted" style="font-size:12px">Prototype only: this request is not sent to a real braider.</p>
+ </section>
+</section>
+<section id="braiderView" class="hidden">
+ <div class="hero"><div><h1>Your talent deserves to be seen.</h1><p class="lead">Create a profile, showcase your work and receive booking enquiries from customers looking for your skills.</p><div class="notice">Proposed subscription: first 30 days free, then R39 per month. No payment is collected in this demo.</div></div><div class="hero-art">Grow your braiding business.</div></div>
+ <div class="panel"><h2 style="margin-top:0">Your demo dashboard</h2><div class="stats"><div class="stat"><span class="muted">Profile views</span><b>128</b></div><div class="stat"><span class="muted">Enquiries</span><b>12</b></div><div class="stat"><span class="muted">Bookings</span><b>4</b></div></div><p class="muted" style="font-size:12px">Illustrative numbers only — not connected to a live account.</p></div>
+ <div class="panel"><h2 style="margin-top:0">Preview your braider profile</h2><form id="braiderForm" class="formgrid"><input id="bname" required placeholder="Business / braider name"><input id="barea" required placeholder="Your area"><input id="bprice" required placeholder="Starting price (e.g. R450)"><input id="bstyles" placeholder="Styles you offer"><input class="full" placeholder="WhatsApp number (demo only)"><button class="primary full">Preview profile</button></form><div id="braiderPreview" class="notice hidden" style="margin-top:14px"></div></div>
+</section>
+</main>
+<footer>BRAIDÉ concept prototype · Not a live booking service · Brand name subject to clearance</footer>
+<script>
+const data=[
+{name:"Thando's Braids",area:"Soweto",styles:["Knotless","Boho","Box braids"],price:"From R450",rating:"4.9",availability:"Saturday availability",initials:"TB",desc:"Home-based braider offering neat protective styles by appointment."},
+{name:"Nandi Hair Studio",area:"Randburg",styles:["Cornrows","Knotless","Goddess"],price:"From R350",rating:"4.8",availability:"Friday availability",initials:"NH",desc:"A flexible braiding service with salon and mobile appointment options."},
+{name:"Lerato Braiding",area:"Midrand",styles:["Boho","Fulani","Knotless"],price:"From R500",rating:"5.0",availability:"Sunday availability",initials:"LB",desc:"Specialising in boho and knotless looks. Appointment required."},
+{name:"Mpho Styles",area:"Johannesburg CBD",styles:["Cornrows","Box braids"],price:"From R300",rating:"4.7",availability:"Weekday availability",initials:"MS",desc:"Classic protective styles and clean cornrow work."},
+{name:"Zee's Hair Art",area:"Soweto",styles:["Goddess","Boho","Knotless"],price:"From R480",rating:"4.9",availability:"Limited availability",initials:"ZA",desc:"Creative styles and custom looks using customer inspiration photos."},
+{name:"Kea Braids",area:"Randburg",styles:["Cornrows","Knotless"],price:"From R380",rating:"4.8",availability:"Saturday availability",initials:"KB",desc:"Neat everyday styles and protective braids."}
+];
+let chosen=null;
+function renderCards(){const q=document.getElementById('searchText').value.toLowerCase(),a=document.getElementById('area').value,s=document.getElementById('style').value;const list=data.filter(x=>(!a||x.area===a)&&(!s||x.styles.includes(s))&&(`${x.name} ${x.area} ${x.styles.join(' ')}`.toLowerCase().includes(q)));document.getElementById('cards').innerHTML=list.map(x=>`<article class="card" onclick="showProfile('${x.name.replace(/'/g,"\\'")}')"><div class="photo">${x.styles[0]}<br>♡</div><div class="cardbody"><h3>${x.name}</h3><div class="meta">${x.area} · ★ ${x.rating}<br>${x.styles.join(' · ')}</div><div class="price">${x.price}</div><span class="pill">${x.availability}</span></div></article>`).join('')||'<p>No matching sample braiders. Try another search.</p>'}
+function showProfile(name){chosen=data.find(x=>x.name===name);const p=document.getElementById('profile');p.classList.remove('hidden');document.getElementById('booking').classList.add('hidden');p.innerHTML=`<div class="profile-top"><div class="avatar">${chosen.initials}</div><div><h2 style="margin:0 0 5px">${chosen.name}</h2><div class="muted">${chosen.area} · ★ ${chosen.rating}</div></div></div><p>${chosen.desc}</p><p><b>Styles:</b> ${chosen.styles.join(' · ')}</p><p><b>Pricing:</b> ${chosen.price}</p><span class="pill">${chosen.availability}</span><p><button class="primary" onclick="openBooking()">Request appointment</button> <button class="secondary" onclick="document.getElementById('profile').classList.add('hidden')">Close</button></p><div class="notice">Sample profile for demonstration. Real portfolio photos, verified reviews and live availability will be connected in the production version.</div>`;p.scrollIntoView({behavior:'smooth',block:'start'})}
+function openBooking(){document.getElementById('bookingFor').textContent='Selected braider: '+chosen.name;document.getElementById('booking').classList.remove('hidden');document.getElementById('booking').scrollIntoView({behavior:'smooth'})}
+function setMode(mode){const c=mode==='customer';document.getElementById('customerView').classList.toggle('hidden',!c);document.getElementById('braiderView').classList.toggle('hidden',c);document.getElementById('customerTab').classList.toggle('active',c);document.getElementById('braiderTab').classList.toggle('active',!c);window.scrollTo({top:0,behavior:'smooth'})}
+document.getElementById('bookingForm').addEventListener('submit',e=>{e.preventDefault();const r=document.getElementById('bookingResult');r.textContent='Demo request captured on this page only. No message has been sent and no appointment has been booked.';r.classList.remove('hidden')});
+document.getElementById('braiderForm').addEventListener('submit',e=>{e.preventDefault();const r=document.getElementById('braiderPreview');r.textContent=`Profile preview: ${document.getElementById('bname').value} · ${document.getElementById('barea').value} · ${document.getElementById('bprice').value} · ${document.getElementById('bstyles').value}. This information is not saved to a server.`;r.classList.remove('hidden')});
+renderCards();
+</script>
+</body></html>
